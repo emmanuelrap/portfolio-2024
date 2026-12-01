@@ -285,12 +285,12 @@ export const projects = [
     title: "Animazing App",
     category: "Móvil",
     description:
-      "App móvil de lectura con biblioteca por categorías (infantil, fantasía y aventura), favoritos y seguimiento de lectura. Desarrollada en React Native y publicada como APK para Android.",
+      "App móvil de lectura bilingüe (español/inglés) para aprender inglés: biblioteca por niveles A1–C2, filtros, favoritos, progreso de lectura y sistema de XP. Desarrollada con React Native, Expo y Supabase.",
     image: "/images/animazing-app.webp",
     url: profile.whatsapp,
     linkLabel: "Solicitar demo",
     alt: "Pantalla de la app móvil de lectura con las categorías de libros",
-    tags: ["App móvil", "React Native", "Lectura"],
+    tags: ["App móvil", "React Native", "Supabase", "Inglés"],
     portrait: true,
   },
 ];
