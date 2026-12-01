@@ -13,7 +13,9 @@ import { initParticles } from "./lib/particles";
 export default function App() {
   useScrollReveal();
 
-  useEffect(() => initParticles(), []);
+  useEffect(() => {
+    initParticles();
+  }, []);
 
   return (
     <>
