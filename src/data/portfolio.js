@@ -282,12 +282,12 @@ export const projects = [
     tags: ["3D", "Web interactiva"],
   },
   {
-    title: "Animazing App",
+    title: "Apprende",
     category: "Móvil",
     description:
       "App móvil de lectura bilingüe (español/inglés) para aprender inglés: biblioteca por niveles A1–C2, filtros, favoritos, progreso de lectura y sistema de XP. Desarrollada con React Native, Expo y Supabase.",
-    image: "/images/animazing-app.webp",
-    alt: "Pantalla de la app móvil de lectura con las categorías de libros",
+    image: "/images/apprende.webp",
+    alt: "Pantalla de la app Apprende con las categorías de libros",
     tags: ["App móvil", "React Native", "Supabase", "Inglés"],
     portrait: true,
   },

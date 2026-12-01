@@ -36,7 +36,7 @@ const targets = [
   { src: `${ORIGINALS}/p5.png`, out: "public/p5.webp", width: 960 },
   {
     src: `${ORIGINALS}/images/applibros.jpeg`,
-    out: "public/images/animazing-app.webp",
+    out: "public/images/apprende.webp",
     width: 720,
   },
 ];
