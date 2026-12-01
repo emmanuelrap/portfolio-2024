@@ -1053,6 +1053,20 @@ h4 {
   transform: scale(1.05);
 }
 
+.project--static {
+  cursor: default;
+}
+
+.project--static:hover {
+  border-color: var(--border);
+  box-shadow: none;
+  transform: none;
+}
+
+.project--static:hover .project__media img {
+  transform: none;
+}
+
 .project__tag {
   position: absolute;
   top: 12px;

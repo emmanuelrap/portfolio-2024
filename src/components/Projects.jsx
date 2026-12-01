@@ -9,9 +9,55 @@ function projectClassName(project) {
     "project",
     project.featured ? "project--featured" : "",
     project.portrait ? "project--portrait" : "",
+    project.url ? "" : "project--static",
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+function ProjectCard({ project }) {
+  const Wrapper = project.url ? "a" : "article";
+  const linkProps = project.url
+    ? { href: project.url, target: "_blank", rel: "noopener noreferrer" }
+    : {};
+
+  return (
+    <Wrapper className={projectClassName(project)} {...linkProps}>
+      <div className="project__media">
+        <img
+          src={project.image}
+          alt={project.alt}
+          loading="lazy"
+          decoding="async"
+          width="640"
+          height="400"
+        />
+        <span className="project__tag">{project.category}</span>
+      </div>
+      <div className="project__body">
+        <h3 className="project__title">{project.title}</h3>
+        <p className="project__text">{project.description}</p>
+
+        {project.tags?.length > 0 && (
+          <ul className="project__tags" aria-label="Tecnologías">
+            {project.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        )}
+
+        {project.url && (
+          <span className="project__link">
+            {project.linkLabel ?? "Ver proyecto"}
+            <i
+              className="fa-solid fa-arrow-up-right-from-square"
+              aria-hidden="true"
+            />
+          </span>
+        )}
+      </div>
+    </Wrapper>
+  );
 }
 
 export default function Projects() {
@@ -54,45 +100,7 @@ export default function Projects() {
 
         <div className="projects">
           {visibleProjects.map((project) => (
-            <a
-              key={project.title}
-              className={projectClassName(project)}
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div className="project__media">
-                <img
-                  src={project.image}
-                  alt={project.alt}
-                  loading="lazy"
-                  decoding="async"
-                  width="640"
-                  height="400"
-                />
-                <span className="project__tag">{project.category}</span>
-              </div>
-              <div className="project__body">
-                <h3 className="project__title">{project.title}</h3>
-                <p className="project__text">{project.description}</p>
-
-                {project.tags?.length > 0 && (
-                  <ul className="project__tags" aria-label="Tecnologías">
-                    {project.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                )}
-
-                <span className="project__link">
-                  {project.linkLabel ?? "Ver proyecto"}
-                  <i
-                    className="fa-solid fa-arrow-up-right-from-square"
-                    aria-hidden="true"
-                  />
-                </span>
-              </div>
-            </a>
+            <ProjectCard key={project.title} project={project} />
           ))}
         </div>
 
