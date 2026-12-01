@@ -40,7 +40,7 @@ export default function Hero() {
             <a
               className="btn btn--ghost"
               href={links.cv}
-              download="CV-CarlosZambrano-Fullstack.pdf"
+              download="CV-AdministradorPlataformas-CarlosZambrano.pdf"
             >
               Descargar CV
               <i className="fa-solid fa-download" aria-hidden="true" />

@@ -1,4 +1,4 @@
-import cvFile from "../file/CV-CarlosZambrano-Developer.pdf";
+import cvFile from "../file/CV-AdministradorPlataformas-CarlosZambrano.pdf";
 
 /**
  * Todo el contenido del sitio vive aquí.

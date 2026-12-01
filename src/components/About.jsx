@@ -21,7 +21,7 @@ export default function About() {
               <a
                 className="btn btn--primary"
                 href={links.cv}
-                download="CV-CarlosZambrano-Fullstack.pdf"
+                download="CV-AdministradorPlataformas-CarlosZambrano.pdf"
               >
                 Descargar CV
                 <i className="fa-solid fa-download" aria-hidden="true" />
