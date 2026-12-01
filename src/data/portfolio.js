@@ -10,12 +10,13 @@ export const profile = {
   name: "Carlos Zambrano",
   brand: "ZamDev",
   roles: [
-    "Ingeniero en Sistemas",
-    "Desarrollador Fullstack",
+    "Desarrollador Web Fullstack",
+    "Especialista en IA aplicada",
+    "Apps y software a medida",
     "Consultor Tecnológico",
   ],
   tagline:
-    "Construyo aplicaciones web y móviles de principio a fin: interfaces cuidadas, APIs sólidas y despliegues que funcionan.",
+    "Construyo aplicaciones y sistemas a medida, integro IA en productos reales y cuido cada detalle de la experiencia.",
   location: "Tepic, Nay. | Guadalajara, Jal.",
   email: "emmanuelzzz123@gmail.com",
   phone: "(311) 391 3306",
@@ -26,7 +27,7 @@ export const profile = {
 export const socials = [
   {
     label: "Facebook",
-    href: "https://www.facebook.com/EmmanueelZ",
+    href: "https://www.facebook.com/carlos.zambrano.696166.",
     icon: "fa-brands fa-facebook-f",
   },
   {
@@ -49,31 +50,32 @@ export const links = {
 
 export const about = {
   intro: [
-    "¡Saludos! Soy Carlos Zambrano, un apasionado egresado de la carrera de sistemas del Instituto Tecnológico.",
-    "Me considero un entusiasta de la tecnología y un amante de todo lo relacionado con la informática. Con más de 3 años de experiencia en el desarrollo Full Stack, estoy constantemente explorando y expandiendo mis habilidades en el mundo digital.",
+    "¡Saludos! Soy Carlos Zambrano, Ingeniero en Sistemas y Desarrollador Web Fullstack con más de 4 años de experiencia creando productos digitales.",
+    "Me especializo en desarrollo web, aplicaciones móviles y soluciones a medida: desde landing pages y tiendas en línea hasta sistemas internos, integraciones con IA y visores 3D. Me involucro en todo el ciclo: entiendo el problema, diseño la solución y la dejo funcionando en producción.",
   ],
   facts: [
     { label: "Edad", value: "29 años" },
+    { label: "Experiencia", value: "+4 años" },
     { label: "Teléfono", value: profile.phone },
     { label: "Estudios", value: "Instituto Tecnológico" },
     { label: "Título", value: "Ingeniero en Sistemas" },
     { label: "Residencia", value: "Tepic / Guadalajara" },
-    { label: "Cargo", value: "Desarrollador Fullstack" },
+    { label: "Cargo", value: "Desarrollador Web Fullstack" },
     { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
   ],
   services: [
     { icon: "fa-solid fa-globe", label: "Web Apps" },
-    { icon: "fa-solid fa-clipboard-check", label: "Formularios" },
-    { icon: "fa-solid fa-credit-card", label: "Pagos" },
-    { icon: "fa-solid fa-robot", label: "Chatbots" },
-    { icon: "fa-solid fa-plug", label: "Sockets" },
+    { icon: "fa-solid fa-code", label: "Sistemas a medida" },
+    { icon: "fa-solid fa-mobile-screen", label: "Apps móviles" },
+    { icon: "fa-solid fa-robot", label: "IA aplicada" },
+    { icon: "fa-solid fa-database", label: "SAP / ERP" },
     { icon: "fa-solid fa-shopping-cart", label: "E-commerce" },
-    { icon: "fa-solid fa-users-cog", label: "Roles" },
-    { icon: "fa-solid fa-mobile-screen", label: "Responsive" },
-    { icon: "fa-solid fa-map", label: "Mapas" },
-    { icon: "fa-solid fa-cube", label: "Modelos 3D" },
-    { icon: "fa-solid fa-comment-dots", label: "SMS / WhatsApp" },
+    { icon: "fa-solid fa-credit-card", label: "Pagos" },
     { icon: "fa-solid fa-wand-magic-sparkles", label: "Automatización" },
+    { icon: "fa-solid fa-cube", label: "Modelos 3D" },
+    { icon: "fa-solid fa-map", label: "Mapas" },
+    { icon: "fa-solid fa-plug", label: "Tiempo real" },
+    { icon: "fa-solid fa-comment-dots", label: "SMS / WhatsApp" },
   ],
 };
 
@@ -81,20 +83,23 @@ export const skillGroups = [
   {
     title: "Técnicas",
     items: [
-      { name: "HTML / CSS", level: 80 },
-      { name: "JavaScript / TypeScript", level: 80 },
-      { name: "React / React Native", level: 90 },
-      { name: "Vue / Next / Python", level: 50 },
-      { name: "SQL / NoSQL", level: 80 },
-      { name: "Java / Spring Boot", level: 50 },
+      { name: "HTML / CSS", level: 95 },
+      { name: "JavaScript / TypeScript", level: 92 },
+      { name: "React / React Native", level: 95 },
+      { name: "Next / Vue / Python", level: 80 },
+      { name: "SQL / NoSQL", level: 90 },
+      { name: "IA aplicada (OpenAI API)", level: 85 },
+      { name: "C# / .NET", level: 80 },
+      { name: "Java / Spring Boot", level: 75 },
+      { name: "SAP", level: 70 },
     ],
   },
   {
     title: "Profesionales",
     items: [
-      { name: "Comunicación", level: 90 },
-      { name: "Trabajo en equipo", level: 85 },
-      { name: "Trabajo remoto", level: 90 },
+      { name: "Comunicación", level: 95 },
+      { name: "Trabajo en equipo", level: 92 },
+      { name: "Trabajo remoto", level: 95 },
       { name: "CI / CD", level: 90 },
     ],
   },
@@ -135,6 +140,19 @@ export const education = [
 ];
 
 export const experience = [
+  {
+    title: "SRV Sistemas",
+    role: "Desarrollador Web & Soporte",
+    period: "2026 - Actualidad",
+    description:
+      "Desarrollo y soporte de sistemas y aplicaciones web a medida para clientes como Onix y Tostadas Norteñas, con trabajo presencial en Tepic.",
+    bullets: [
+      "Desarrollo de sistemas y apps web a medida",
+      "Soporte y mantenimiento a clientes",
+      "SQL y C# en entornos empresariales",
+      "React, Next.js e integración de IA",
+    ],
+  },
   {
     title: "Garmon Solutions",
     role: "Fullstack Developer",
@@ -183,72 +201,96 @@ export const experience = [
 
 export const projects = [
   {
+    title: "Modelado & Ensamble 3D",
+    category: "Web",
+    description:
+      "Visor 3D interactivo para ensamblajes: despiece de piezas, vistas guiadas y modo de conducción. Sirve para revisar planos y prototipos antes de fabricarlos.",
+    image: "/images/modelado-ensamble.webp",
+    url: "https://modelado-ensamble.netlify.app",
+    alt: "Visor 3D interactivo del Robot SRV con despiece de piezas",
+    tags: ["3D interactivo", "Ensamblaje", "Prototipos"],
+    featured: true,
+  },
+  {
     title: "Animazing",
     category: "Web",
     description:
-      "Aplicación web real para mi proyecto personal de venta de figuras de anime.",
+      "Tienda en línea real para vender figuras de anime: catálogo de productos, carrito y proceso de compra completo.",
     image: "/images/animazing-1.webp",
     url: "https://animazing-vaweei.netlify.app",
     alt: "Captura de la tienda en línea Animazing",
+    tags: ["E-commerce", "Pagos", "Catálogo"],
   },
   {
     title: "El Camino",
     category: "Web",
     description:
-      "Proyecto para una iglesia donde pueden realizar donaciones en línea.",
+      "Sitio para una iglesia con donaciones en línea y un flujo de pago pensado para facilitar aportaciones desde cualquier lugar.",
     image: "/elcamino.webp",
     url: "https://el-camino-app.netlify.app",
     alt: "Captura del sitio de la iglesia El Camino",
+    tags: ["Donaciones", "Pagos en línea"],
   },
   {
     title: "Garmon Solutions",
     category: "Web",
     description:
-      "Landing page interactiva y dinámica para la empresa Garmon Solutions.",
+      "Landing page interactiva para una empresa de software: animaciones, secciones dinámicas y diseño responsive.",
     image: "/p0.webp",
     url: "https://garmon-page.netlify.app",
     alt: "Captura de la landing page de Garmon Solutions",
+    tags: ["Landing page", "Animaciones"],
   },
   {
     title: "Facebook Clon",
     category: "Web",
     description:
-      "Clon de Facebook creado para aprender a construir redes sociales.",
+      "Red social funcional creada como ejercicio: registro de usuarios, publicaciones y feed.",
     image: "/clonfb.webp",
     url: "https://zam-fb.netlify.app/",
     alt: "Captura del clon de Facebook",
-  },
-  {
-    title: "ZAM 3D",
-    category: "Web",
-    description: "Proyecto de prueba para el uso de renders 3D en la web.",
-    image: "/images/zam-3d.webp",
-    url: "https://zam-3d.netlify.app",
-    alt: "Captura del proyecto de renders 3D ZAM 3D",
+    tags: ["Red social", "Autenticación"],
   },
   {
     title: "Chat Grupal",
     category: "Web",
     description:
-      "PWA creada para tener un chat grupal con personajes ficticios.",
+      "PWA de chat grupal con personajes ficticios: mensajes en tiempo real y notificaciones.",
     image: "/p4.webp",
     url: "https://chatzam.netlify.app",
     alt: "Captura de la aplicación de chat grupal",
+    tags: ["Tiempo real", "PWA"],
   },
   {
     title: "Pokémon API",
     category: "Web",
-    description: "Aplicación web de Pokémon que consume una API pública.",
+    description:
+      "Buscador de Pokémon que consume una API pública y muestra el detalle de cada personaje.",
     image: "/p5.webp",
     url: "https://pokedex-zam.netlify.app",
     alt: "Captura de la aplicación Pokémon API",
+    tags: ["API REST", "Búsqueda"],
+  },
+  {
+    title: "ZAM 3D",
+    category: "Web",
+    description:
+      "Experimentos de renders y modelos 3D interactivos directamente en el navegador.",
+    image: "/images/zam-3d.webp",
+    url: "https://zam-3d.netlify.app",
+    alt: "Captura del proyecto de renders 3D ZAM 3D",
+    tags: ["3D", "Web interactiva"],
   },
   {
     title: "Animazing App",
     category: "Móvil",
-    description: "Aplicación móvil para leer libros y aprender inglés.",
+    description:
+      "App móvil de lectura con biblioteca por categorías (infantil, fantasía y aventura), favoritos y seguimiento de lectura. Desarrollada en React Native y publicada como APK para Android.",
     image: "/images/animazing-app.webp",
-    url: "https://expo.dev/artifacts/eas/oa9GaWDoTnw8c9MKfLXB7.apk",
-    alt: "Captura de la aplicación móvil Animazing",
+    url: profile.whatsapp,
+    linkLabel: "Solicitar demo",
+    alt: "Pantalla de la app móvil de lectura con las categorías de libros",
+    tags: ["App móvil", "React Native", "Lectura"],
+    portrait: true,
   },
 ];

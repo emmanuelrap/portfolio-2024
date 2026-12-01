@@ -18,10 +18,19 @@ export default function Hero() {
           </h1>
 
           <p className="hero__role" aria-live="polite">
-            {role}
+            <span key={role} className="hero__role-text">
+              {role}
+            </span>
           </p>
 
           <p className="hero__tagline">{profile.tagline}</p>
+
+          <ul className="hero__chips" aria-label="Especialidades">
+            <li>Desarrollo web</li>
+            <li>Apps móviles</li>
+            <li>IA aplicada</li>
+            <li>Software a medida</li>
+          </ul>
 
           <div className="hero__actions">
             <a className="btn btn--primary" href="#proyectos">
@@ -66,12 +75,12 @@ export default function Hero() {
           </div>
 
           <div className="hero__badge hero__badge--left">
-            <strong>+3 años</strong>
+            <strong>+4 años</strong>
             <span>de experiencia</span>
           </div>
           <div className="hero__badge hero__badge--right">
             <strong>Fullstack</strong>
-            <span>Web &amp; Mobile</span>
+            <span>Web · Apps · IA</span>
           </div>
         </div>
       </div>

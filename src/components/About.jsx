@@ -8,7 +8,7 @@ export default function About() {
         <SectionHeading
           kicker="Conóceme"
           title="Sobre mí"
-          description="Un perfil híbrido entre ingeniería y producto: entiendo el problema, diseño la solución y la dejo funcionando en producción."
+          description="Desarrollador web fullstack especializado en apps, IA y software a medida: entiendo el problema, diseño la solución y la dejo funcionando en producción."
         />
 
         <div className="about">

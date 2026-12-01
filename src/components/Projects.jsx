@@ -4,6 +4,16 @@ import SectionHeading from "./SectionHeading";
 
 const ALL = "Todos";
 
+function projectClassName(project) {
+  return [
+    "project",
+    project.featured ? "project--featured" : "",
+    project.portrait ? "project--portrait" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
 export default function Projects() {
   const categories = useMemo(
     () => [ALL, ...new Set(projects.map((project) => project.category))],
@@ -25,7 +35,7 @@ export default function Projects() {
         <SectionHeading
           kicker="Portfolio"
           title="Proyectos"
-          description="Una selección de aplicaciones web y móviles que he diseñado y desarrollado."
+          description="Proyectos reales que resuelven problemas de negocio: tiendas, sistemas, apps y herramientas 3D."
         />
 
         <div className="filters reveal" aria-label="Filtrar proyectos">
@@ -46,7 +56,7 @@ export default function Projects() {
           {visibleProjects.map((project) => (
             <a
               key={project.title}
-              className="project"
+              className={projectClassName(project)}
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -65,8 +75,17 @@ export default function Projects() {
               <div className="project__body">
                 <h3 className="project__title">{project.title}</h3>
                 <p className="project__text">{project.description}</p>
+
+                {project.tags?.length > 0 && (
+                  <ul className="project__tags" aria-label="Tecnologías">
+                    {project.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                )}
+
                 <span className="project__link">
-                  Ver proyecto
+                  {project.linkLabel ?? "Ver proyecto"}
                   <i
                     className="fa-solid fa-arrow-up-right-from-square"
                     aria-hidden="true"
@@ -75,6 +94,20 @@ export default function Projects() {
               </div>
             </a>
           ))}
+        </div>
+
+        <div className="projects__cta reveal">
+          <div>
+            <h3>¿Tu proyecto podría ser el siguiente?</h3>
+            <p>
+              Desarrollo web, apps móviles, sistemas a medida e integración de
+              IA. Cuéntame qué necesitas y te propongo una solución.
+            </p>
+          </div>
+          <a className="btn btn--primary" href="#contacto">
+            Hablemos de tu proyecto
+            <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
