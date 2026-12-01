@@ -200,6 +200,17 @@ export const experience = [
 
 export const projects = [
   {
+    title: "SRV Nube",
+    category: "Web",
+    description:
+      "Sistema de gestión para negocios, en local o en la nube: productos e inventario, e-commerce y facturación electrónica con timbrado del SAT. Centraliza la operación y el control del negocio.",
+    image: "/images/srv-nube.webp",
+    url: "https://srv-nube-frontend.vercel.app/",
+    alt: "Pantalla de inicio de sesión del sistema SRV Nube",
+    tags: ["Sistema web", "SAT / Facturación", "E-commerce", "Inventario"],
+    featured: true,
+  },
+  {
     title: "Modelado & Ensamble 3D",
     category: "Web",
     description:
