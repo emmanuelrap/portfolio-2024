@@ -32,7 +32,7 @@ export default function About() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Ver certificados
+                Ver certificado
                 <i
                   className="fa-solid fa-arrow-up-right-from-square"
                   aria-hidden="true"

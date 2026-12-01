@@ -44,8 +44,7 @@ export const socials = [
 
 export const links = {
   cv: cvFile,
-  certificates:
-    "https://drive.google.com/file/d/1J3XE9a0rlRPHmtOrrYIWB6tH4qsR3yz7/view?usp=sharing",
+  certificates: "https://i.ibb.co/GRzN3Wg/Carlos-Zambrano-Certificado.jpg",
 };
 
 export const about = {
