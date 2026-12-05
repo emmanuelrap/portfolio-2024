@@ -38,6 +38,13 @@ function ProjectCard({ project }) {
         <h3 className="project__title">{project.title}</h3>
         <p className="project__text">{project.description}</p>
 
+        {project.highlight && (
+          <p className="project__highlight">
+            <i className="fa-solid fa-bolt" aria-hidden="true" />
+            <span>{project.highlight}</span>
+          </p>
+        )}
+
         {project.tags?.length > 0 && (
           <ul className="project__tags" aria-label="Tecnologías">
             {project.tags.map((tag) => (

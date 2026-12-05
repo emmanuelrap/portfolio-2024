@@ -16,27 +16,30 @@ export default function Skills() {
             <div className="skills__group reveal" key={group.title}>
               <h3 className="skills__title">{group.title}</h3>
 
-              {group.items.map((skill) => (
-                <div className="skill" key={skill.name}>
-                  <div className="skill__head">
-                    <span className="skill__name">{skill.name}</span>
-                    <span className="skill__value">{skill.level}%</span>
-                  </div>
-                  <div
-                    className="skill__track"
-                    role="progressbar"
-                    aria-label={skill.name}
-                    aria-valuenow={skill.level}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                  >
-                    <span
-                      className="skill__fill"
-                      style={{ "--level": `${skill.level}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
+              {group.description && (
+                <p className="skills__desc">{group.description}</p>
+              )}
+
+              {group.kind === "chips" ? (
+                <ul className="skills__chips" aria-label={group.title}>
+                  {group.items.map((skill) => (
+                    <li key={skill.name}>{skill.name}</li>
+                  ))}
+                </ul>
+              ) : (
+                <ul className="skills__list" aria-label={group.title}>
+                  {group.items.map((skill) => (
+                    <li className="skill" key={skill.name}>
+                      <span className="skill__name">{skill.name}</span>
+                      <span
+                        className={`skill__level skill__level--${skill.level.toLowerCase()}`}
+                      >
+                        {skill.level}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

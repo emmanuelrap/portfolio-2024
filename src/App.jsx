@@ -22,7 +22,8 @@ export default function App() {
   useScrollReveal();
 
   useEffect(() => {
-    initParticles();
+    const cleanup = initParticles();
+    return cleanup;
   }, []);
 
   useEffect(() => {

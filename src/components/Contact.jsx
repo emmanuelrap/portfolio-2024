@@ -3,29 +3,44 @@ import { profile, socials } from "../data/portfolio";
 import SectionHeading from "./SectionHeading";
 
 const EMPTY_FORM = { name: "", phone: "", email: "", message: "" };
+const FORM_NAME = "contacto";
+
+function encodeForm(data) {
+  return Object.keys(data)
+    .map(
+      (key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`,
+    )
+    .join("&");
+}
 
 export default function Contact() {
   const [form, setForm] = useState(EMPTY_FORM);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
-    setSent(false);
+    if (status !== "idle") setStatus("idle");
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setStatus("sending");
 
-    const subject = encodeURIComponent(
-      `Contacto desde el portfolio — ${form.name}`,
-    );
-    const body = encodeURIComponent(
-      `${form.message}\n\n---\nNombre: ${form.name}\nTeléfono: ${form.phone}\nEmail: ${form.email}`,
-    );
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encodeForm({ "form-name": FORM_NAME, ...form }),
+      });
 
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      setForm(EMPTY_FORM);
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -38,7 +53,22 @@ export default function Contact() {
         />
 
         <div className="contact">
-          <form className="contact__form reveal" onSubmit={handleSubmit}>
+          <form
+            name={FORM_NAME}
+            className="contact__form reveal"
+            onSubmit={handleSubmit}
+          >
+            <input type="hidden" name="form-name" value={FORM_NAME} />
+            <p className="contact__honeypot" hidden>
+              <label htmlFor="contact-bot">No completar este campo</label>
+              <input
+                id="contact-bot"
+                name="bot-field"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </p>
+
             <div className="field">
               <label htmlFor="contact-name">Nombre</label>
               <input
@@ -93,16 +123,36 @@ export default function Contact() {
               />
             </div>
 
-            <button className="btn btn--primary" type="submit">
-              Enviar mensaje
+            <button
+              className="btn btn--primary"
+              type="submit"
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? "Enviando..." : "Enviar mensaje"}
               <i className="fa-solid fa-paper-plane" aria-hidden="true" />
             </button>
 
-            {sent && (
-              <p className="contact__status" role="status">
-                Se abrió tu cliente de correo con el mensaje listo para enviar.
-              </p>
-            )}
+            <p className="contact__status" role="status" aria-live="polite">
+              {status === "success" && (
+                <span>
+                  ¡Mensaje enviado! Te responderé lo antes posible.
+                </span>
+              )}
+              {status === "error" && (
+                <span>
+                  No se pudo enviar desde aquí. Escríbeme directo a{" "}
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a> o por{" "}
+                  <a
+                    href={profile.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp
+                  </a>
+                  .
+                </span>
+              )}
+            </p>
           </form>
 
           <aside className="contact__info reveal">
@@ -140,6 +190,14 @@ export default function Contact() {
                 </div>
               </li>
             </ul>
+
+            <div className="contact__availability">
+              <span className="contact__dot" aria-hidden="true" />
+              <div>
+                <strong>{profile.availability.label}</strong>
+                <p>{profile.availability.detail}</p>
+              </div>
+            </div>
 
             <ul className="socials socials--left" aria-label="Redes sociales">
               {socials.map((social) => (

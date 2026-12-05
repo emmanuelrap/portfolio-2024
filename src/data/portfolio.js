@@ -22,6 +22,10 @@ export const profile = {
   phone: "(311) 391 3306",
   phoneHref: "tel:+523113913306",
   whatsapp: "https://api.whatsapp.com/send?phone=3113913306",
+  availability: {
+    label: "Disponible para nuevos proyectos",
+    detail: "Freelance o colaboración remota · Zona GMT-6",
+  },
 };
 
 export const socials = [
@@ -81,25 +85,32 @@ export const about = {
 export const skillGroups = [
   {
     title: "Técnicas",
+    kind: "bars",
     items: [
-      { name: "HTML / CSS", level: 95 },
-      { name: "JavaScript / TypeScript", level: 92 },
-      { name: "React / React Native", level: 95 },
-      { name: "Next / Vue / Python", level: 80 },
-      { name: "SQL / NoSQL", level: 90 },
-      { name: "IA aplicada (OpenAI API)", level: 85 },
-      { name: "C# / .NET", level: 80 },
-      { name: "Java / Spring Boot", level: 75 },
-      { name: "SAP", level: 70 },
+      { name: "HTML / CSS", level: "Avanzado" },
+      { name: "JavaScript / TypeScript", level: "Avanzado" },
+      { name: "React / React Native", level: "Avanzado" },
+      { name: "SQL / NoSQL", level: "Avanzado" },
+      { name: "IA aplicada (OpenAI API)", level: "Avanzado" },
+      { name: "Next / Vue / Python", level: "Intermedio" },
+      { name: "C# / .NET", level: "Intermedio" },
+      { name: "Java / Spring Boot", level: "Intermedio" },
+      { name: "SAP / ERP", level: "Intermedio" },
+      { name: "CI/CD y despliegues", level: "Intermedio" },
     ],
   },
   {
     title: "Profesionales",
+    kind: "chips",
+    description:
+      "Cómo trabajo con clientes y equipos, más allá del código.",
     items: [
-      { name: "Comunicación", level: 95 },
-      { name: "Trabajo en equipo", level: 92 },
-      { name: "Trabajo remoto", level: 95 },
-      { name: "CI / CD", level: 90 },
+      { name: "Comunicación" },
+      { name: "Trabajo en equipo" },
+      { name: "Resolución de problemas" },
+      { name: "Adaptabilidad" },
+      { name: "Trabajo remoto" },
+      { name: "Orientación al cliente" },
     ],
   },
 ];
@@ -204,6 +215,8 @@ export const projects = [
     category: "Web",
     description:
       "Sistema de gestión para negocios, en local o en la nube: productos e inventario, e-commerce, facturación electrónica con timbrado del SAT, panel de ventas y reportes.",
+    highlight:
+      "Inventario, ventas y facturación SAT en un solo panel, sin hojas de cálculo.",
     image: "/images/srv-nube.webp",
     url: "https://srv-nube-frontend.vercel.app/",
     alt: "Panel de ventas del sistema SRV Nube con módulos de productos, e-commerce y facturación",
@@ -215,6 +228,8 @@ export const projects = [
     category: "Web",
     description:
       "Visor 3D interactivo para ensamblajes: despiece de piezas, vistas guiadas y modo de conducción. Sirve para revisar planos y prototipos antes de fabricarlos.",
+    highlight:
+      "Revisa ensambles y prototipos en el navegador antes de fabricar, sin instalar software.",
     image: "/images/modelado-ensamble.webp",
     url: "https://modelado-ensamble.netlify.app",
     alt: "Visor 3D interactivo del Robot SRV con despiece de piezas",
@@ -226,6 +241,8 @@ export const projects = [
     category: "Web",
     description:
       "Tienda en línea real para vender figuras de anime: catálogo de productos, carrito y proceso de compra completo.",
+    highlight:
+      "Catálogo, carrito y compra en línea listos para vender desde el primer día.",
     image: "/images/animazing-1.webp",
     url: "https://animazing-vaweei.netlify.app",
     alt: "Captura de la tienda en línea Animazing",
@@ -236,6 +253,8 @@ export const projects = [
     category: "Web",
     description:
       "Sitio para una iglesia con donaciones en línea y un flujo de pago pensado para facilitar aportaciones desde cualquier lugar.",
+    highlight:
+      "Donaciones en línea en menos de un minuto, desde cualquier dispositivo.",
     image: "/elcamino.webp",
     url: "https://el-camino-app.netlify.app",
     alt: "Captura del sitio de la iglesia El Camino",
@@ -246,6 +265,8 @@ export const projects = [
     category: "Web",
     description:
       "Landing page interactiva para una empresa de software: animaciones, secciones dinámicas y diseño responsive.",
+    highlight:
+      "Presenta el servicio con animaciones y guía al visitante hasta el contacto.",
     image: "/p0.webp",
     url: "https://garmon-page.netlify.app",
     alt: "Captura de la landing page de Garmon Solutions",
@@ -256,6 +277,8 @@ export const projects = [
     category: "Web",
     description:
       "Red social funcional creada como ejercicio: registro de usuarios, publicaciones y feed.",
+    highlight:
+      "Registro, publicaciones y feed funcionando de punta a punta.",
     image: "/clonfb.webp",
     url: "https://zam-fb.netlify.app/",
     alt: "Captura del clon de Facebook",
@@ -266,6 +289,8 @@ export const projects = [
     category: "Web",
     description:
       "PWA de chat grupal con personajes ficticios: mensajes en tiempo real y notificaciones.",
+    highlight:
+      "Mensajes en tiempo real con notificaciones e instalación como app.",
     image: "/p4.webp",
     url: "https://chatzam.netlify.app",
     alt: "Captura de la aplicación de chat grupal",
@@ -276,6 +301,8 @@ export const projects = [
     category: "Web",
     description:
       "Buscador de Pokémon que consume una API pública y muestra el detalle de cada personaje.",
+    highlight:
+      "Búsqueda instantánea y detalle de cada Pokémon desde una API pública.",
     image: "/p5.webp",
     url: "https://pokedex-zam.netlify.app",
     alt: "Captura de la aplicación Pokémon API",
@@ -286,6 +313,8 @@ export const projects = [
     category: "Web",
     description:
       "Experimentos de renders y modelos 3D interactivos directamente en el navegador.",
+    highlight:
+      "Modelos 3D interactivos que corren directo en el navegador, sin plugins.",
     image: "/images/zam-3d.webp",
     url: "https://zam-3d.netlify.app",
     alt: "Captura del proyecto de renders 3D ZAM 3D",
@@ -296,6 +325,8 @@ export const projects = [
     category: "Móvil",
     description:
       "App móvil de lectura bilingüe (español/inglés) para aprender inglés: biblioteca por niveles A1–C2, filtros, favoritos, progreso de lectura y sistema de XP. Desarrollada con React Native, Expo y Supabase.",
+    highlight:
+      "Lectura por niveles A1–C2 con progreso y XP que fomenta el hábito diario.",
     image: "/images/apprende.webp",
     alt: "Pantalla de la app Apprende con las categorías de libros",
     tags: ["App móvil", "React Native", "Supabase", "Inglés"],
