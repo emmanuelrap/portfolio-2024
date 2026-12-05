@@ -84,15 +84,12 @@ npm run optimize:images
 
 ## Formulario de contacto
 
-El formulario envía los mensajes con **Netlify Forms** (sin backend propio). En
-el HTML hay un formulario oculto con los mismos campos para que Netlify lo
-detecte durante el deploy.
+El formulario envía los mensajes con **FormSubmit** (https://formsubmit.co), sin
+backend ni panel que configurar.
 
-Para activarlo en la cuenta de Netlify:
-
-1. Entra a **Site configuration → Forms → Form detection**.
-2. Pulsa **Enable form detection**.
-3. Vuelve a desplegar el sitio (un push a `main` basta).
+La primera vez que se envía, FormSubmit manda un correo de confirmación a
+`emmanuelzzz123@gmail.com`. Hay que abrir ese enlace una sola vez; a partir de
+ahí todos los mensajes llegan a ese correo.
 
 Si el envío falla, el formulario muestra un enlace para abrir el correo con el
 mensaje ya redactado, sin perder lo que escribió el visitante.

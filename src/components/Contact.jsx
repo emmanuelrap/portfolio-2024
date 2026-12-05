@@ -3,15 +3,8 @@ import { profile, socials } from "../data/portfolio";
 import SectionHeading from "./SectionHeading";
 
 const EMPTY_FORM = { name: "", phone: "", email: "", message: "" };
-const FORM_NAME = "contacto";
-
-function encodeForm(data) {
-  return Object.keys(data)
-    .map(
-      (key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`,
-    )
-    .join("&");
-}
+const FORM_ENDPOINT =
+  "https://formsubmit.co/ajax/emmanuelzzz123@gmail.com";
 
 function buildMailto(form) {
   const subject = encodeURIComponent(
@@ -39,13 +32,28 @@ export default function Contact() {
     setStatus("sending");
 
     try {
-      const response = await fetch("/", {
+      const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encodeForm({ "form-name": FORM_NAME, ...form }),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          message: form.message,
+          _subject: `Contacto desde el portfolio — ${form.name}`,
+          _template: "table",
+          _captcha: "false",
+        }),
       });
 
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.success === "false") {
+        throw new Error(data.message || `HTTP ${response.status}`);
+      }
 
       setForm(EMPTY_FORM);
       setStatus("success");
@@ -64,17 +72,12 @@ export default function Contact() {
         />
 
         <div className="contact">
-          <form
-            name={FORM_NAME}
-            className="contact__form reveal"
-            onSubmit={handleSubmit}
-          >
-            <input type="hidden" name="form-name" value={FORM_NAME} />
+          <form className="contact__form reveal" onSubmit={handleSubmit}>
             <p className="contact__honeypot" hidden>
-              <label htmlFor="contact-bot">No completar este campo</label>
+              <label htmlFor="contact-honey">No completar este campo</label>
               <input
-                id="contact-bot"
-                name="bot-field"
+                id="contact-honey"
+                name="_honey"
                 tabIndex={-1}
                 autoComplete="off"
               />
