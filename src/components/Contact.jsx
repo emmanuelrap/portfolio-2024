@@ -13,6 +13,17 @@ function encodeForm(data) {
     .join("&");
 }
 
+function buildMailto(form) {
+  const subject = encodeURIComponent(
+    `Contacto desde el portfolio — ${form.name || "Nuevo mensaje"}`,
+  );
+  const body = encodeURIComponent(
+    `${form.message}\n\n---\nNombre: ${form.name}\nTeléfono: ${form.phone}\nEmail: ${form.email}`,
+  );
+
+  return `mailto:${profile.email}?subject=${subject}&body=${body}`;
+}
+
 export default function Contact() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [status, setStatus] = useState("idle");
@@ -140,8 +151,11 @@ export default function Contact() {
               )}
               {status === "error" && (
                 <span>
-                  No se pudo enviar desde aquí. Escríbeme directo a{" "}
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a> o por{" "}
+                  No se pudo enviar desde aquí.{" "}
+                  <a href={buildMailto(form)}>
+                    Abre tu correo con el mensaje listo
+                  </a>{" "}
+                  o escríbeme por{" "}
                   <a
                     href={profile.whatsapp}
                     target="_blank"

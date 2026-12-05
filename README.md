@@ -52,7 +52,7 @@ src/
 │   └── global.css     # Sistema de diseño (tokens, componentes, responsive)
 ├── file/              # CV y certificados (PDF)
 └── main.jsx
-public/                # Imágenes optimizadas y particles.min.js
+public/                # Imágenes optimizadas, imagen social, sitemap y robots
 assets-src/            # Imágenes originales (no se publican)
 scripts/               # Utilidades (optimización de imágenes)
 ```
@@ -65,12 +65,12 @@ Casi todo el contenido está en **`src/data/portfolio.js`**:
 - `socials` — redes sociales
 - `links` — CV y certificados
 - `about` — bio, datos personales y servicios
-- `skillGroups` — habilidades y porcentajes
+- `skillGroups` — habilidades técnicas (nivel) y competencias profesionales
 - `education` / `experience` — línea de tiempo
 - `projects` — proyectos (categoría `Web` o `Móvil`)
 
 Para añadir un proyecto, agrega un objeto al array `projects` con `title`,
-`category`, `description`, `image`, `url` y `alt`.
+`category`, `description`, `highlight`, `image`, `url` y `alt`.
 
 ## Imágenes
 
@@ -81,6 +81,21 @@ ligeras que los PNG originales). Los originales se conservan en
 ```bash
 npm run optimize:images
 ```
+
+## Formulario de contacto
+
+El formulario envía los mensajes con **Netlify Forms** (sin backend propio). En
+el HTML hay un formulario oculto con los mismos campos para que Netlify lo
+detecte durante el deploy.
+
+Para activarlo en la cuenta de Netlify:
+
+1. Entra a **Site configuration → Forms → Form detection**.
+2. Pulsa **Enable form detection**.
+3. Vuelve a desplegar el sitio (un push a `main` basta).
+
+Si el envío falla, el formulario muestra un enlace para abrir el correo con el
+mensaje ya redactado, sin perder lo que escribió el visitante.
 
 ## Deploy
 
@@ -97,5 +112,5 @@ Funciona en Netlify, Vercel, GitHub Pages o cualquier hosting estático.
 - Si al ejecutar `npm` en PowerShell aparece un error de *"la ejecución de
   scripts está deshabilitada"*, usa `npm.cmd` o habilita la política con:
   `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
-- El fondo de partículas respeta `prefers-reduced-motion` y se desactiva en
-  pantallas pequeñas para ahorrar batería.
+- El fondo de partículas respeta `prefers-reduced-motion` y reduce la cantidad
+  de partículas en pantallas pequeñas para ahorrar batería.
