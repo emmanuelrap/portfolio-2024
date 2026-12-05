@@ -51,8 +51,17 @@ export default function Contact() {
 
       const data = await response.json().catch(() => ({}));
 
-      if (!response.ok || data.success === "false") {
+      if (!response.ok) {
         throw new Error(data.message || `HTTP ${response.status}`);
+      }
+
+      if (data.success === "false") {
+        if (/activat/i.test(data.message || "")) {
+          setStatus("activation");
+          return;
+        }
+
+        throw new Error(data.message || "No se pudo enviar");
       }
 
       setForm(EMPTY_FORM);
@@ -150,6 +159,20 @@ export default function Contact() {
               {status === "success" && (
                 <span>
                   ¡Mensaje enviado! Te responderé lo antes posible.
+                </span>
+              )}
+              {status === "activation" && (
+                <span>
+                  El formulario se está activando. Si necesitas respuesta
+                  inmediata,{" "}
+                  <a
+                    href={profile.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    escríbeme por WhatsApp
+                  </a>
+                  .
                 </span>
               )}
               {status === "error" && (
