@@ -111,15 +111,19 @@
     <!-- Formulario para que Netlify detecte los envíos del formulario React -->
     <form
       name="contacto"
+      method="POST"
       data-netlify="true"
       netlify-honeypot="bot-field"
-      hidden
+      style="display: none"
+      aria-hidden="true"
     >
+      <input type="hidden" name="form-name" value="contacto" />
       <input type="text" name="name" />
       <input type="tel" name="phone" />
       <input type="email" name="email" />
       <textarea name="message"></textarea>
       <input type="text" name="bot-field" />
+      <button type="submit">Enviar</button>
     </form>
 
     <script type="module" src="/src/main.jsx"></script>
