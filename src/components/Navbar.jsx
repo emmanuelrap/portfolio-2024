@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { profile } from "../data/portfolio";
 import { useActiveSection } from "../hooks/usePortfolio";
+import { VersionToggle } from "./VersionToggle";
 
 const NAV_LINKS = [
   { id: "inicio", label: "Inicio" },
@@ -13,7 +14,7 @@ const NAV_LINKS = [
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.id);
 
-export default function Navbar() {
+export default function Navbar({ onShowLegacy, onShowCurrent, legacyOpen }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const active = useActiveSection(SECTION_IDS);
@@ -66,6 +67,17 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+          <VersionToggle
+            legacyOpen={legacyOpen}
+            onShowLegacy={() => {
+              closeMenu();
+              onShowLegacy();
+            }}
+            onShowCurrent={() => {
+              closeMenu();
+              onShowCurrent();
+            }}
+          />
           <a
             className="btn btn--primary nav__cta"
             href="#contacto"

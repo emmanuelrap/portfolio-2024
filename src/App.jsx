@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Experience from "./components/Experience";
@@ -7,15 +7,40 @@ import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
+import { LegacyViewer } from "./components/VersionToggle";
 import { useScrollReveal } from "./hooks/usePortfolio";
 import { initParticles } from "./lib/particles";
 
+const LEGACY_HASH = "#v2024";
+
+const readLegacyHash = () =>
+  typeof window !== "undefined" && window.location.hash === LEGACY_HASH;
+
 export default function App() {
+  const [showLegacy, setShowLegacy] = useState(readLegacyHash);
+
   useScrollReveal();
 
   useEffect(() => {
     initParticles();
   }, []);
+
+  useEffect(() => {
+    const { pathname, search } = window.location;
+    if (showLegacy) {
+      window.history.replaceState(null, "", `${pathname}${search}${LEGACY_HASH}`);
+    } else if (window.location.hash === LEGACY_HASH) {
+      window.history.replaceState(null, "", `${pathname}${search}`);
+    }
+  }, [showLegacy]);
+
+  useEffect(() => {
+    const onHashChange = () => setShowLegacy(window.location.hash === LEGACY_HASH);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const closeLegacy = useCallback(() => setShowLegacy(false), []);
 
   return (
     <>
@@ -29,7 +54,11 @@ export default function App() {
         <div className="background__glow background__glow--two" />
       </div>
 
-      <Navbar />
+      <Navbar
+        onShowLegacy={() => setShowLegacy(true)}
+        onShowCurrent={closeLegacy}
+        legacyOpen={showLegacy}
+      />
 
       <main id="contenido">
         <Hero />
@@ -41,6 +70,8 @@ export default function App() {
       </main>
 
       <Footer />
+
+      {showLegacy && <LegacyViewer onClose={closeLegacy} />}
     </>
   );
 }
