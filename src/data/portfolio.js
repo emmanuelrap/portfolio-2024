@@ -211,6 +211,20 @@ export const experience = [
 
 export const projects = [
   {
+    title: "Reparapp · Gestión de talleres",
+    category: "App",
+    description:
+      "Aplicación para talleres de reparación: recepción de equipos y vehículos, seguimiento de trabajos, cobros, clientes, catálogos, equipo y administración. Funciona en web y Android, con datos en Supabase y una demo local.",
+    highlight:
+      "Del mostrador al cobro: cada trabajo, repuesto y pago en un solo flujo.",
+    image: "/images/reparapp-app.webp",
+    url: "https://reparapp-772.netlify.app/",
+    alt: "Pantalla de Inicio de Reparapp con el resumen del día, trabajos por atender y accesos a trabajos y cobros",
+    tags: ["React Native", "Expo", "TypeScript", "Supabase"],
+    linkLabel: "Abrir aplicación",
+    featured: true,
+  },
+  {
     title: "Reparapp · Laboratorio de diseño",
     category: "Diseño de producto",
     description:
@@ -222,7 +236,6 @@ export const projects = [
     alt: "Laboratorio interactivo de diseño de Reparapp con la app y los controles de tema",
     tags: ["Sistema de diseño", "Prototipo interactivo", "WCAG", "React Native Web"],
     linkLabel: "Abrir laboratorio",
-    featured: true,
   },
   {
     title: "SRV Nube",

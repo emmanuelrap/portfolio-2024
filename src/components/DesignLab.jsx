@@ -2,6 +2,7 @@ import { useState } from "react";
 import SectionHeading from "./SectionHeading";
 
 const LAB_URL = "https://reparapp-772.netlify.app/diseno/";
+const APP_URL = "https://reparapp-772.netlify.app/";
 
 const steps = [
   {
@@ -90,7 +91,10 @@ export default function DesignLab() {
 
             <p className="lab__meta">
               HTML, CSS y JavaScript sin dependencias · contraste WCAG 2.1 en
-              vivo · tokens exportables
+              vivo · tokens exportables ·{" "}
+              <a href={APP_URL} target="_blank" rel="noopener noreferrer">
+                ver la app publicada
+              </a>
             </p>
           </div>
 
