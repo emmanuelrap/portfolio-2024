@@ -212,7 +212,7 @@ export const experience = [
 export const projects = [
   {
     title: "Reparapp · Gestión de talleres",
-    category: "App",
+    category: "Móvil",
     description:
       "Aplicación para talleres de reparación: recepción de equipos y vehículos, seguimiento de trabajos, cobros, clientes, catálogos, equipo y administración. Funciona en web y Android, con datos en Supabase y una demo local.",
     highlight:
