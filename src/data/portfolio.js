@@ -211,6 +211,20 @@ export const experience = [
 
 export const projects = [
   {
+    title: "Reparapp · Laboratorio de diseño",
+    category: "Diseño de producto",
+    description:
+      "Antes de escribir la interfaz construí un laboratorio para comparar cuatro paletas, modo claro/oscuro, densidad, navegación y color de estados. Las pantallas se navegan de verdad y cada combinación mide su contraste WCAG en vivo.",
+    highlight:
+      "Elegir el sistema visual con datos: paletas, accesibilidad y comportamiento probados antes del código.",
+    image: "/images/reparapp-lab.webp",
+    url: "https://reparapp-772.netlify.app/diseno/",
+    alt: "Laboratorio interactivo de diseño de Reparapp con la app y los controles de tema",
+    tags: ["Sistema de diseño", "Prototipo interactivo", "WCAG", "React Native Web"],
+    linkLabel: "Abrir laboratorio",
+    featured: true,
+  },
+  {
     title: "SRV Nube",
     category: "Web",
     description:

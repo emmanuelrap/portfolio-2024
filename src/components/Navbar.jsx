@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { id: "inicio", label: "Inicio" },
   { id: "sobre-mi", label: "Sobre mí" },
   { id: "skills", label: "Skills" },
+  { id: "diseno", label: "Diseño" },
   { id: "experiencia", label: "Experiencia" },
   { id: "proyectos", label: "Proyectos" },
   { id: "contacto", label: "Contacto" },

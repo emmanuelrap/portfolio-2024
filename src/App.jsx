@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import About from "./components/About";
 import Contact from "./components/Contact";
+import DesignLab from "./components/DesignLab";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
@@ -65,6 +66,7 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
+        <DesignLab />
         <Experience />
         <Projects />
         <Contact />
